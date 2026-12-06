@@ -1,0 +1,90 @@
+/* Mobile layout (phones, and small landscape). Desktop rules in styles.css are untouched. */
+.mobile-only { display: none !important; }
+.addbar:empty { display: none; }
+html.no-screenshare .share-only { display: none !important; }
+.file-btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; cursor: pointer; }
+.file-btn input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+.capture-stage canvas { width: 100%; height: auto; max-height: 70dvh; object-fit: contain; display: block; margin: 0 auto; }
+
+html.mobile { height: auto; -webkit-text-size-adjust: 100%; overscroll-behavior-y: none; }
+html.mobile body { height: auto; min-height: 100dvh; overflow: visible; display: block; font-size: 14px; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; background: var(--bg); }
+html.mobile .mobile-only { display: inline-flex !important; }
+html.mobile .addbar .mobile-only { display: inline-flex !important; }
+html.mobile .logo, html.mobile #fullscreenButton, html.mobile .tb-spacer, html.mobile #bpToggle, html.mobile #bottomResizer, html.mobile .bp-window { display: none !important; }
+
+/* Top toolbar becomes one horizontally scrolling row */
+html.mobile .topbar { height: 48px; overflow-x: auto; overflow-y: hidden; flex-wrap: nowrap; scrollbar-width: none; padding: 0 6px; margin: 0; -webkit-overflow-scrolling: touch; }
+html.mobile .topbar::-webkit-scrollbar { display: none; }
+html.mobile .topbar > *, html.mobile .tb-group { flex: none; }
+html.mobile .tb-btn { height: 40px; min-width: 40px; justify-content: center; padding: 0 10px; }
+html.mobile .tb-btn svg { width: 28px; height: 28px; }
+html.mobile .tb-btn span { display: inline; }
+html.mobile #intervalButtons button { height: 36px; min-width: 38px; padding: 0 8px; }
+
+/* Sticky quick-add row */
+html.mobile .addbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 40; display: flex; background: var(--bg); border-bottom: 1px solid var(--border); padding: 4px 6px; }
+html.mobile .addbar .quick-add { flex: 1; min-width: 0; gap: 4px; }
+html.mobile .quick-add input { flex: 1; min-width: 0; width: auto; height: 40px; font-size: 16px; }
+html.mobile .btn-primary, html.mobile .btn { height: 40px; padding: 0 14px; }
+html.mobile .btn-primary.sm { height: 34px; }
+html.mobile input, html.mobile select, html.mobile textarea { font-size: 16px; min-height: 40px; }
+html.mobile input[type=range] { min-height: 32px; }
+html.mobile input[type=checkbox] { min-height: 0; width: 20px; height: 20px; }
+
+/* Menus open as bottom sheets (the scrolling toolbar would clip absolute menus) */
+html.mobile .menu { position: fixed; top: auto; left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom)); max-height: 60dvh; overflow: auto; z-index: 90; }
+html.mobile .menu button { min-height: 44px; }
+
+/* Layout: normal page flow; chart first, analysis below */
+html.mobile .workspace { display: block; }
+html.mobile .center { display: block; }
+html.mobile .chart-wrap { height: clamp(260px, 52dvh, 520px); min-height: 0; flex: none; }
+html.mobile.land .chart-wrap { height: calc(100dvh - 110px); min-height: 220px; }
+html.mobile .chart-footer { height: 40px; overflow-x: auto; scrollbar-width: none; }
+html.mobile .range-buttons button, html.mobile .foot-toggle { height: 32px; padding: 0 10px; }
+html.mobile .replay-bar { flex-wrap: wrap; justify-content: center; width: calc(100% - 16px); bottom: 8px; }
+html.mobile .replay-bar .tb-btn { height: 34px; }
+
+/* Drawing tools: horizontal strip, shown on demand */
+html.mobile .drawbar { display: none; }
+html.mobile.draw-open .drawbar, html.mobile body.draw-open .drawbar { display: flex; flex-direction: row; width: auto; height: 48px; overflow-x: auto; padding: 4px 6px; align-items: center; border-bottom: 1px solid var(--border); }
+html.mobile .tool { width: 42px; height: 42px; flex: none; }
+html.mobile .tool-sep { width: 1px; height: 26px; margin: 0 4px; flex: none; }
+
+/* Bottom panel: flows under the chart, tabs scroll sideways */
+html.mobile .bottom-panel { height: auto !important; display: block; }
+html.mobile .bp-tabs { height: 44px; overflow-x: auto; scrollbar-width: none; position: sticky; top: calc(48px + env(safe-area-inset-top, 0px)); z-index: 30; background: var(--bg); }
+html.mobile .bp-tabs::-webkit-scrollbar { display: none; }
+html.mobile .bp-tab { height: 44px; padding: 0 14px; flex: none; }
+html.mobile .bp-body { overflow: visible; padding: 10px 8px 24px; }
+html.mobile .bp-page { overflow-x: auto; }
+html.mobile .capture { grid-template-columns: 1fr; }
+html.mobile .capture-stage { max-height: 70dvh; aspect-ratio: auto; min-height: 220px; touch-action: none; }
+html.mobile .tester-cols, html.mobile .data-cols, html.mobile .edge-cols { grid-template-columns: 1fr; }
+html.mobile .grid-table th, html.mobile .grid-table td { padding: 8px 8px; }
+html.mobile .tape-table th:nth-child(5), html.mobile .tape-table td:nth-child(5), html.mobile .tape-table th:nth-child(7), html.mobile .tape-table td:nth-child(7) { display: none; }
+html.mobile .row-del { width: 36px; height: 36px; font-size: 18px; }
+html.mobile .row { flex-wrap: wrap; }
+html.mobile .capture-queue-row button { height: 36px; padding: 0 12px; }
+
+/* Right panel becomes a slide-over sheet with its tab bar at the bottom */
+html.mobile .right-panel { display: flex; position: fixed; z-index: 70; top: 0; right: 0; bottom: 0; width: min(92vw, 400px); padding: calc(env(safe-area-inset-top) + 44px) 0 calc(56px + env(safe-area-inset-bottom)); transform: translateX(105%); transition: transform .2s ease-out; box-shadow: var(--shadow); border-left: 1px solid var(--border); }
+html.mobile.sheet-open .right-panel, html.mobile body.sheet-open .right-panel { transform: none; }
+html.mobile .right-panel.closed { display: flex; }
+html.mobile .panel-close { position: absolute; top: calc(env(safe-area-inset-top) + 2px); right: 4px; }
+html.mobile .right-strip { display: none; position: fixed; z-index: 71; right: 0; bottom: 0; width: min(92vw, 400px); height: calc(56px + env(safe-area-inset-bottom)); padding: 4px 0 env(safe-area-inset-bottom); flex-direction: row; justify-content: space-around; align-items: center; background: var(--bg); border-top: 1px solid var(--border); border-left: 1px solid var(--border); }
+html.mobile.sheet-open .right-strip, html.mobile body.sheet-open .right-strip { display: flex; }
+html.mobile .right-strip .tool-sep { display: none; }
+html.mobile .rs-btn { width: 48px; height: 44px; }
+html.mobile .rs-btn svg { width: 28px; height: 28px; }
+html.mobile .sheet-scrim { position: fixed; inset: 0; z-index: 65; background: rgba(0,0,0,.4); }
+
+/* Dialogs and toasts */
+html.mobile .modal-root { place-items: end center; padding-top: 0; }
+html.mobile .modal { width: 100vw; max-height: 88dvh; border-radius: 14px 14px 0 0; padding-bottom: env(safe-area-inset-bottom); }
+html.mobile .modal-list button { padding: 12px 16px; min-height: 48px; }
+html.mobile .toasts { left: 8px; right: 8px; bottom: calc(12px + env(safe-area-inset-bottom)); align-items: stretch; }
+html.mobile .toast { min-width: 0; max-width: none; }
+
+/* File-picker label styled as the primary button (overrides the muted .capture-side label rule) */
+.capture-side label.file-btn { flex-direction: row; justify-content: center; align-items: center; color: #fff; font-size: inherit; font-weight: 600; gap: 0; }
